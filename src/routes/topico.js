@@ -47,7 +47,7 @@ const storageTopico = multer.diskStorage({
 const uploadTopico = multer({
   storage: storageTopico,
   limits: {
-    fileSize: 10 * 1024 * 1024, // 10MB
+    fileSize: 80 * 1024 * 1024, // 80MB
   },
   fileFilter: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
@@ -160,7 +160,7 @@ router.post(
 
           if (err.code === 'LIMIT_FILE_SIZE') {
             return res.status(400).json({
-              error: 'O arquivo excede o tamanho máximo permitido (10MB).'
+              error: 'O arquivo excede o tamanho máximo permitido (80MB).'
             });
           }
 
@@ -251,7 +251,7 @@ router.put(
 
           if (err.code === 'LIMIT_FILE_SIZE') {
             return res.status(400).json({
-              error: 'O arquivo excede o tamanho máximo permitido (10MB).'
+              error: 'O arquivo excede o tamanho máximo permitido (80MB).'
             });
           }
 

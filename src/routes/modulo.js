@@ -205,7 +205,7 @@ router.put(
 
         if (err.code === 'LIMIT_FILE_SIZE') {
           return res.status(400).json({
-            error: 'O arquivo excede o tamanho máximo permitido (10MB).'
+            error: 'O arquivo excede o tamanho máximo permitido (80MB).'
           });
         }
 
